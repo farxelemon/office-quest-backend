@@ -29,7 +29,11 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 app.use(morgan('combined'));
 app.use(cors({
-    origin: true, // Aceita todas as origens temporariamente
+    origin: [
+        'http://localhost:3000',
+        'https://quiet-mousse-1a65e3.netlify.app',
+        process.env.FRONTEND_URL
+    ].filter(Boolean),
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
@@ -91,4 +95,5 @@ app.listen(PORT, () => {
     console.log(`📱 Health check: http://localhost:${PORT}/health`);
     console.log(`🎮 Dashboard API: http://localhost:${PORT}/api/dashboard/stats`);
     console.log(`📅 Attendance API: http://localhost:${PORT}/api/attendance/2024/10`);
+
 });
